@@ -77,6 +77,7 @@ engine:
     - punct_segmentor
     - fallback_segmentor
   translators:
+    - table_translator@user_manual_phrase
     - punct_translator
     - reverse_lookup_translator
     - "table_translator@rvlk1"
@@ -109,10 +110,10 @@ speller:
 translator:
   dictionary: wubi.extended
   db_class: tabledb
-  initial_quality: 100000
+  initial_quality: 1000  # 降低权重，让自造词绝对优先
   enable_charset_filter: false
   enable_sentence: false  # 开启句子输入模式
-  enable_user_dict: true  # 开启用户词典
+  enable_user_dict: false  # 开启用户词典
   enable_encoder: false
   encode_commit_history: false
   max_phrase_length: 4
@@ -136,7 +137,7 @@ fixed:
   enable_completion: false
   enable_encoder: true
   enable_sentence: false
-  enable_user_dict: true
+  enable_user_dict: true     # 开启自造词典
   encode_commit_history: false
   initial_quality: 1000
   max_phrase_length: 4
@@ -200,7 +201,7 @@ rvlk1:
   enable_completion: false
   enable_encoder: false
   enable_sentence: false
-  enable_user_dict: true
+  enable_user_dict: false
   encode_commit_history: false
   extra_tags:
     - rvlk2
@@ -289,3 +290,10 @@ es_conversion:
   option_name: show_es
   tips: none # all/none, "〈Emoji〉"
   inherit_comment: false # 继承注释
+# 自造词翻译器配置
+user_manual_phrase:
+  dictionary: ""  # 留空，表示不使用预设词典
+  user_dict: user_manual_phrase  # 这里对应您的文件名（不含.txt后缀）
+  db_class: stabledb
+  enable_completion: false  # 是否启用联想，根据需求设置
+  initial_quality: 10000  # 设置超高的初始权重，让自定义词绝对优先显示

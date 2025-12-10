@@ -106,24 +106,6 @@ punctuator:
   import_preset: default
 
 
-
-mkst:
-  db_class: tabledb
-  dictionary: wubi.extended
-  disable_user_dict_for_patterns:
-    - "^z.*$"
-  enable_charset_filter: false
-  enable_completion: false
-  enable_encoder: false
-  enable_sentence: true
-  enable_user_dict: true
-  encode_commit_history: false
-  initial_quality: 10
-  max_phrase_length: 4
-  prefix: "`"
-  tag: mkst
-  tips: "〈自造词〉"
-
 recognizer:
   import_preset: default
   patterns:

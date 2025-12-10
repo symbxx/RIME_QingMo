@@ -1,4 +1,9 @@
-﻿local basic = require('lib/basic')
+﻿--[
+--modify: 空山明月、shawx
+--date: 2025-12-09
+--fix: 将用户输入的中文词条和对应的五笔编码追加记录到文件中的简单日志函数	
+--]
+local basic = require('lib/basic')
 local map = basic.map
 local index = basic.index
 local utf8chars = basic.utf8chars
