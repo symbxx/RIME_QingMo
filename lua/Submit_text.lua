@@ -83,16 +83,19 @@ local function commit_text_processor(key, env)
 end
 
 -- 记录自造词、文件路径userphrasepath在rime.lua中定义
-function fileappendtext(filepath,context,input,schemaname)
-	if not context:find('%a') then
-		input=splitinput(input,utf8.len(context))
-		context=context.."\t"..input.."\t〈"..schemaname.."〉"
-		local f=io.open(filepath,"a+")
-		local usertext=f:read("*a")
-		if not usertext:find("[\r\n]*"..context) then
-			f:write(context.."\r")
+function fileappendtext(filepath,context,input)
+	-- 纯文本追加，避免Rime自动处理
+	if context and context~="" then
+		-- 去掉输入中的反引号，得到真正的五笔编码
+		local clean_input = input:gsub('`', '')
+		if clean_input and clean_input~="" then
+			-- 简单追加，不做任何检查，避免重复判断
+			local f=io.open(filepath,"a+")
+			if f then
+				f:write(context.."\t"..clean_input.."\r")
+				f:close()
+			end
 		end
-		f:close()
 	end
 end
 

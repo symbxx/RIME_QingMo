@@ -1,4 +1,4 @@
-﻿--[
+--[
 --modify: 空山明月
 --date: 2024-04-03	
 --]
@@ -88,20 +88,11 @@ end
 userphrasepath=""
 if RimeDefaultDir~="" then
 	if RimeDefaultDir:find("\\") then
-		userphrasepath=RimeDefaultDir.."\\userphrase.txt"
+		userphrasepath=RimeDefaultDir.."\\user_manual_phrase.txt"
 	elseif RimeDefaultDir:find("/") then
-		userphrasepath=RimeDefaultDir.."/userphrase.txt"
+		userphrasepath=RimeDefaultDir.."/user_manual_phrase.txt"
 	end
 end
-
-
--- 修复前
--- RimeDefalutDir     ❌ (缺少'a')
--- luaDefalutDir      ❌ (缺少'a')
-
--- 修复后  
--- RimeDefaultDir     ✅ (正确拼写)
--- luaDefaultDir      ✅ (正确拼写)
 -- --=========================================================读取lua目录下hotstring.txt文件===========================================================
 -- --======================================================格式：编码+Tab+字符串+Tab+字符串说明========================================================
 function FileIsExist(name)

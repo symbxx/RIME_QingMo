@@ -112,7 +112,7 @@ translator:
   initial_quality: 100000
   enable_charset_filter: false
   enable_sentence: false  # 开启句子输入模式
-  enable_user_dict: false  # 开启用户词典
+  enable_user_dict: true  # 开启用户词典
   enable_encoder: false
   encode_commit_history: false
   max_phrase_length: 4
@@ -149,7 +149,7 @@ mkst:
   enable_completion: false
   enable_encoder: false
   enable_sentence: true
-  enable_user_dict: false
+  enable_user_dict: true
   encode_commit_history: false
   initial_quality: 10
   max_phrase_length: 4
@@ -200,7 +200,7 @@ rvlk1:
   enable_completion: false
   enable_encoder: false
   enable_sentence: false
-  enable_user_dict: false
+  enable_user_dict: true
   encode_commit_history: false
   extra_tags:
     - rvlk2
