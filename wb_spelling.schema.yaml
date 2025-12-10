@@ -1,0 +1,17 @@
+# encoding: utf-8
+# author: Shawx
+# date: 2025-12-08
+# description: 仅辅助于五笔显示注释字根
+
+schema:
+  schema_id: wb_spelling
+  name: "靑陌・字根"
+  version: "1.0"
+  author:
+    - 拆分来自网上资料，原作者信息不详
+  description: |
+    伪方案，请勿编辑!!!
+    仅用于辅助三重注解方案实现注解功能。
+
+translator:
+  dictionary: wb_spelling
